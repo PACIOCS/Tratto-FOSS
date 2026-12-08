@@ -2,3 +2,4 @@
 • Il nome della nota in cima alla prima pagina; nome delle nuove note a scelta, es. {data} - {ora}
 • Tavolozza completa da 80 colori per cartelle e penna
 • Pannello degli strumenti largo quanto serve e app che si adatta a ogni schermo
+• Dock degli strumenti da spostare: sopra, sotto, a sinistra o a destra

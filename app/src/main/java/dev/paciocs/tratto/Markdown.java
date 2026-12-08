@@ -12,7 +12,7 @@ import android.text.style.StyleSpan;
 import android.text.style.TypefaceSpan;
 
 /**
- * Markdown essenziale delle risposte di Gemini → testo formattato:
+ * Markdown essenziale (le note della patch) → testo formattato:
  * titoli (#), **grassetto**, *corsivo*, `codice`, elenchi puntati e numerati, citazioni, righe orizzontali.
  */
 public final class Markdown {

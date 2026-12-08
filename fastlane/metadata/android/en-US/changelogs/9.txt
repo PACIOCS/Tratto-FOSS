@@ -1,0 +1,4 @@
+• Editor without a top bar: back, tools and actions float over the page; colors and sizes sit under the tools
+• More responsive pen: ink reaches the tip and long strokes no longer slow down; motion prediction on Android 14+
+• Finger scrolling works right after writing, even with the pen nearby
+• Rename the note from the three-dots menu

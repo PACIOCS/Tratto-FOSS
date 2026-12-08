@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9
+
+#### Modifiche
+- **Editor senza barra in alto:** il pulsante per tornare indietro, il pannello degli strumenti e le azioni (annulla, ripeti, condividi, altre funzioni, pagine) galleggiano sopra la pagina. Colori e spessori stanno sotto gli strumenti, nello stesso pannello; toccando lo strumento attivo si aprono le altre opzioni. Rinomina la nota dai tre pallini.
+- **Penna più reattiva:** l'inchiostro arriva fino alla punta anche con la levigatura attiva, il tratto in corso non rallenta più quando è lungo e su Android 14 o successivi il movimento della penna viene previsto.
+- **Scorrimento immediato:** il dito scorre la pagina subito dopo aver scritto, anche con la penna vicina allo schermo. Se la penna tocca mentre il palmo sta spostando la pagina, la pagina torna dov'era e si scrive.
+
 ## 0.8
 
 Dalla 0.7 della versione completa arrivano solo le novità dell'editor: assistente AI e Google Drive restano fuori, perché usano servizi Google non liberi.

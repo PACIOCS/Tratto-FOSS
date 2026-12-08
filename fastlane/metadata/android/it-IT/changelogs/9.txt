@@ -1,0 +1,4 @@
+• Editor senza barra in alto: indietro, strumenti e azioni galleggiano sopra la pagina; colori e spessori sotto gli strumenti
+• Penna più reattiva: l'inchiostro arriva fino alla punta e i tratti lunghi non rallentano; previsione del movimento su Android 14+
+• Il dito scorre subito dopo aver scritto, anche con la penna vicina
+• Rinomina la nota dai tre pallini

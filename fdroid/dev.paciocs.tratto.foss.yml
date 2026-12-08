@@ -14,7 +14,7 @@ Repo: https://github.com/PACIOCS/Tratto-FOSS.git
 Builds:
   - versionName: '0.6'
     versionCode: 6
-    commit: COMMIT_V0_6
+    commit: 41ff081227d9655d9408ca06eb69c297dcefcf4b
     subdir: app
     gradle:
       - yes

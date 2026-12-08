@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.2
+
+#### Modifiche
+- **Cartelle al posto di materie e divisori:** ogni cartella può contenere altre cartelle, senza limiti. Tieni premuta una cartella e trascinala su un'altra per metterla dentro, sul bordo alto o basso per cambiarne l'ordine, su «Tutte le note» per riportarla al primo livello; tenendola premuta senza spostarla si apre il suo menu. Aprendo una cartella si vedono anche le note delle sottocartelle. I divisori esistenti diventano cartelle da soli, con dentro le loro materie.
+- **Modalità scura adattiva:** sulle carte scure l'inchiostro scuro si schiarisce da solo mantenendo la tinta, così ogni tratto si vede. Anche le anteprime dei tratti e dei colori nei pannelli restano visibili sul fondo scuro.
+- **Riga sotto gli strumenti:** tipo di tratto, colori e spessori stanno sulla stessa riga; ritoccando lo strumento attivo la riga si nasconde. Le altre opzioni si aprono dal pulsante a fine riga.
+- **Menu e finestre nello stile dell'app:** angoli arrotondati, colori di Tratto e pulsanti blu anche nelle finestre di dialogo, negli interruttori e nei cursori; i menu della libreria sono come quelli dell'editor.
+
 ## 0.9.1
 
 #### Modifiche

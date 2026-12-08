@@ -1,0 +1,4 @@
+• Cartelle dentro cartelle: trascinale per spostarle dentro un'altra o cambiarne l'ordine (i divisori diventano cartelle)
+• Modalità scura adattiva: sulle carte scure l'inchiostro scuro si schiarisce e resta visibile
+• Tipo di tratto, colori e spessori sulla stessa riga; ritocca lo strumento per nasconderla
+• Menu e finestre nello stile dell'app

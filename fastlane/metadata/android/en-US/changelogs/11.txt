@@ -1,0 +1,4 @@
+• Folders inside folders: drag them into another folder or to reorder them (dividers become folders)
+• Adaptive dark mode: on dark papers dark ink is lightened so it stays visible
+• Stroke type, colors and sizes on one row; tap the tool again to hide it
+• Menus and dialogs in the app's own style

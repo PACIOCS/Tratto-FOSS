@@ -1,0 +1,4 @@
+• Instant ink: the stroke appears right under the pen tip
+• Note name above the first page; choose how new notes are named, e.g. {date} - {time}
+• Full 80-color palette for folders and pen
+• Tool panel only as wide as needed, and the app adapts to every screen

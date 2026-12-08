@@ -72,7 +72,7 @@ L'APK esce in `app/build/outputs/apk/release/`.
 ### Struttura
 
 - Java puro, senza AndroidX. Package `dev.paciocs.tratto`, minSdk 29.
-- Nessuna dipendenza esterna.
+- Una sola dipendenza, libera: androidx.graphics (Apache 2.0) per l'inchiostro a bassa latenza. Niente servizi Google Play.
 - Il codice è in `app/src/main/java/dev/paciocs/tratto/`. I file principali:
   - `CanvasView` e `Renderer`: la tela e il disegno;
   - `EditorActivity`: l'editor;

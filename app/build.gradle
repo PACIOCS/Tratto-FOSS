@@ -10,8 +10,8 @@ android {
         applicationId = 'dev.paciocs.tratto.foss'
         minSdk = 29
         targetSdk = 36
-        versionCode = 15
-        versionName = '0.9.6'
+        versionCode = 16
+        versionName = '1.0'
     }
 
     buildTypes {
@@ -29,8 +29,10 @@ android {
     }
 }
 
-// Nessuna dipendenza esterna: questa versione contiene solo codice libero.
+// Solo dipendenze libere: questa versione non contiene codice proprietario (niente Google Play Services).
 dependencies {
+    // inchiostro a bassa latenza: il tratto si disegna direttamente nel buffer sullo schermo (Apache 2.0)
+    implementation 'androidx.graphics:graphics-core:1.0.4'
 }
 
 // il CHANGELOG.md del progetto finisce negli asset: l'app lo mostra dopo ogni aggiornamento («Note della patch»)

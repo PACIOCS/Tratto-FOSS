@@ -1,0 +1,5 @@
+Prima versione libera, per F-Droid:
+- niente librerie proprietarie e niente accesso a internet
+- la scansione documenti diventa una foto dalla fotocamera, raddrizzata e inserita come pagina o come nuova nota
+- la ricerca trova il testo scritto da tastiera
+- tolta la conversione della scrittura a mano in testo

@@ -4,6 +4,14 @@
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-feature android:name="android.hardware.microphone" android:required="false" />
     <uses-feature android:name="android.hardware.touchscreen" android:required="false" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <!-- per trovare l'app fotocamera (Android 11+) -->
+    <queries>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE" />
+        </intent>
+    </queries>
 
     <application
         android:label="Tratto"
@@ -38,7 +46,7 @@
 
         <provider
             android:name=".ShareProvider"
-            android:authorities="dev.paciocs.tratto.share"
+            android:authorities="dev.paciocs.tratto.foss.share"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

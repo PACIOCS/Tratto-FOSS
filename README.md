@@ -1,8 +1,14 @@
-# Tratto
+# Tratto (versione libera)
 
 App Android per prendere appunti a mano su tablet con la penna: quaderni, lavagna infinita, testo, forme, audio e PDF.
 
-**Versione attuale: 0.5.** Scarica l'APK dalle [Release](../../releases). Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
+Questa è la **versione libera** di [Tratto](https://github.com/PACIOCS/Tratto), pensata per F-Droid: contiene solo codice libero, nessuna libreria proprietaria e non usa internet. Rispetto alla versione completa:
+- non c'è la conversione della scrittura a mano in testo, e la ricerca trova solo il testo scritto da tastiera;
+- al posto della scansione dei documenti c'è la foto dalla fotocamera, raddrizzata e inserita come pagina.
+
+Le due versioni si possono installare insieme: hanno identificativi diversi (`dev.paciocs.tratto.foss` per questa) e note separate. Per spostare le note da una all'altra usa il backup ZIP.
+
+**Versione attuale: 0.6.** Scarica l'APK dalle [Release](../../releases). Le novità di ogni versione sono in [CHANGELOG.md](CHANGELOG.md).
 
 ## Funzioni
 
@@ -12,7 +18,7 @@ App Android per prendere appunti a mano su tablet con la penna: quaderni, lavagn
 - **Evidenziatore** sotto l'inchiostro, con linea dritta automatica.
 - **Gomme:** parziale, tratto intero o solo evidenziatore.
 - **Forme precise:** linee, frecce, rettangoli, triangoli, cerchi, ellissi e poligoni riconosciuti a fine tratto.
-- **Lazo:** sposta, ridimensiona, ruota, copia, duplica, ricolora ed elimina la selezione, oppure la converte in testo.
+- **Lazo:** sposta, ridimensiona, ruota, copia, duplica, ricolora ed elimina la selezione.
 - **Righello** spostabile e ruotabile, con scala in centimetri e angolo.
 - **Puntatore laser**, **finestra di zoom** per scrivere ingrandito, annulla e ripeti anche con tocco a due o tre dita.
 
@@ -28,15 +34,15 @@ App Android per prendere appunti a mano su tablet con la penna: quaderni, lavagn
 
 ### Note e libreria
 - Materie e divisori per organizzare le note, con selezione multipla e trascinamento.
-- Ricerca anche nelle parole scritte a mano.
+- Ricerca nel titolo e nel testo scritto da tastiera.
 - Registrazione audio sincronizzata con la scrittura.
-- Scansione documenti dalla fotocamera, importazione ed esportazione PDF, condivisione come immagine.
+- Foto dei documenti dalla fotocamera, importazione ed esportazione PDF, condivisione come immagine.
 - Backup e ripristino di tutte le note in un file ZIP.
 
 ### Aspetto
 - Modalità chiara o scura, con inversione dei colori dei fogli che mantiene le tinte.
 - Barra degli strumenti spostabile, con 8 posizioni di aggancio.
-- Impostazioni complete per penna, forme, gesti, pagine, audio e riconoscimento della scrittura.
+- Impostazioni complete per penna, forme, gesti, pagine e audio.
 
 ## Installazione
 
@@ -44,7 +50,7 @@ App Android per prendere appunti a mano su tablet con la penna: quaderni, lavagn
 2. Aprilo sul tablet e consenti "Installa app sconosciute" quando Android lo chiede.
 3. Le nuove versioni si installano sopra le vecchie e le note restano.
 
-Requisiti: Android 10 o successivo. Il riconoscimento della scrittura e la scansione dei documenti richiedono i servizi Google Play.
+Requisiti: Android 10 o successivo. Non servono i servizi Google Play.
 
 ## Compilare dal codice
 
@@ -57,21 +63,25 @@ sdk.dir=C:/Users/<utente>/AppData/Local/Android/Sdk
 Poi:
 
 ```sh
-./gradlew assembleRelease
+./gradlew assembleRelease                  # APK senza firma, come lo compila F-Droid
+./gradlew assembleRelease -PsignWithDebug  # APK firmato con la chiave di debug, installabile
 ```
 
-L'APK esce in `app/build/outputs/apk/release/` ed è firmato con la chiave di debug.
+L'APK esce in `app/build/outputs/apk/release/`.
 
 ### Struttura
 
 - Java puro, senza AndroidX. Package `dev.paciocs.tratto`, minSdk 29.
-- Uniche dipendenze esterne: ML Kit per il riconoscimento della scrittura e la scansione dei documenti.
+- Nessuna dipendenza esterna.
 - Il codice è in `app/src/main/java/dev/paciocs/tratto/`. I file principali:
   - `CanvasView` e `Renderer`: la tela e il disegno;
   - `EditorActivity`: l'editor;
   - `MainActivity`: la libreria;
   - `Templates`: i modelli di carta;
-  - `NoteStore`: il salvataggio.
+  - `NoteStore`: il salvataggio;
+  - `DocScanner`: la foto dalla fotocamera;
+  - `Ink`: l'indice per la ricerca.
+- I testi per F-Droid sono in `fastlane/metadata/android/`, la ricetta di compilazione in `fdroid/`.
 
 ## Licenza
 

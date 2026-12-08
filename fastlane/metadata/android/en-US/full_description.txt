@@ -1,0 +1,31 @@
+Tratto is a handwriting note-taking app for tablets with a stylus. It is free software, with no ads, no tracking and no internet access. The interface is in Italian.
+
+<b>Writing</b>
+<ul>
+<li>10 pen types (ballpoint, fountain pen, brush, marker, pencil, chalk, rainbow, galaxy, glitter, neon), pressure sensitivity and favourite pens</li>
+<li>Palm rejection: while the stylus is in use, a resting palm is ignored and fingers scroll and zoom</li>
+<li>Highlighter, erasers, precise shapes, lasso, ruler, laser pointer and a zoom window for writing enlarged</li>
+</ul>
+
+<b>Text</b>
+<ul>
+<li>Resizable text boxes that snap to the lines of the page</li>
+<li>Fonts, size, colour, bold, italic, lists, checklists and alignment</li>
+</ul>
+
+<b>Paper</b>
+<ul>
+<li>56 templates: lined, grid, dotted, school notebooks, chalkboards, planners, staff paper, storyboard and more</li>
+<li>Infinite canvas that grows in every direction</li>
+<li>Dark mode that inverts page colours</li>
+</ul>
+
+<b>Notes</b>
+<ul>
+<li>Subjects and dividers, search in note text</li>
+<li>Audio recording synchronised with your writing</li>
+<li>PDF import and export, document photos from the camera</li>
+<li>Backup and restore of all notes as a ZIP file</li>
+</ul>
+
+This is the free-software edition of Tratto: it does not include handwriting recognition, which needs proprietary libraries.

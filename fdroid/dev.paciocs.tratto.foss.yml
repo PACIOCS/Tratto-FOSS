@@ -1,0 +1,25 @@
+Categories:
+  - Writing
+License: MIT
+AuthorName: PACIOCS
+SourceCode: https://github.com/PACIOCS/Tratto-FOSS
+IssueTracker: https://github.com/PACIOCS/Tratto-FOSS/issues
+Changelog: https://github.com/PACIOCS/Tratto-FOSS/blob/HEAD/CHANGELOG.md
+
+AutoName: Tratto
+
+RepoType: git
+Repo: https://github.com/PACIOCS/Tratto-FOSS.git
+
+Builds:
+  - versionName: '0.6'
+    versionCode: 6
+    commit: COMMIT_V0_6
+    subdir: app
+    gradle:
+      - yes
+
+AutoUpdateMode: Version
+UpdateCheckMode: Tags
+CurrentVersion: '0.6'
+CurrentVersionCode: 6

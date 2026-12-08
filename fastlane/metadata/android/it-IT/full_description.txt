@@ -1,0 +1,31 @@
+Tratto è un'app per prendere appunti a mano su tablet con la penna. È libera, senza pubblicità, senza tracciamento e non usa internet.
+
+<b>Scrittura</b>
+<ul>
+<li>10 tipi di penna (biro, stilografica, pennello, pennarello, matita, gesso, arcobaleno, galassia, glitter, neon), sensibilità alla pressione e penne preferite</li>
+<li>Palm rejection: con la penna attiva il palmo appoggiato viene ignorato e il dito serve a scorrere e zoomare</li>
+<li>Evidenziatore, gomme, forme precise, lazo, righello, puntatore laser e finestra di zoom per scrivere ingrandito</li>
+</ul>
+
+<b>Testo</b>
+<ul>
+<li>Caselle di testo ridimensionabili, allineate alle righe del foglio</li>
+<li>Font, grandezza, colore, grassetto, corsivo, elenchi, liste di controllo e allineamento</li>
+</ul>
+
+<b>Fogli</b>
+<ul>
+<li>56 modelli: righe, quadretti, puntini, quaderni di scuola, lavagne da gesso, planner, pentagramma, storyboard e altro</li>
+<li>Lavagna infinita che si allarga in tutte le direzioni</li>
+<li>Modalità scura con inversione dei colori dei fogli</li>
+</ul>
+
+<b>Note</b>
+<ul>
+<li>Materie e divisori, ricerca nel testo delle note</li>
+<li>Registrazione audio sincronizzata con la scrittura</li>
+<li>Importazione ed esportazione PDF, foto dei documenti dalla fotocamera</li>
+<li>Backup e ripristino di tutte le note in un file ZIP</li>
+</ul>
+
+Questa è la versione libera di Tratto: non contiene il riconoscimento della scrittura a mano, che richiede librerie proprietarie.

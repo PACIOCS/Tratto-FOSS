@@ -1,0 +1,5 @@
+First free-software edition, for F-Droid:
+- no proprietary libraries and no internet access
+- document scanning becomes a camera photo, straightened and added as a page or as a new note
+- search finds typed text
+- handwriting-to-text conversion removed

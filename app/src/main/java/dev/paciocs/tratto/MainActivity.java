@@ -538,8 +538,8 @@ public class MainActivity extends Activity {
         m.add(0, 2, 2, "Nuova lavagna infinita");
         m.add(0, 3, 3, "Importa PDF");
         boolean scan = false;
-        try { scan = Ink.available(this); } catch (Throwable e) { e.printStackTrace(); }
-        if (scan) m.add(0, 4, 4, "Scansiona documento");
+        try { scan = DocScanner.available(this); } catch (Throwable e) { e.printStackTrace(); }
+        if (scan) m.add(0, 4, 4, "Fotografa documento");
         pm.setOnMenuItemClickListener(it -> {
             switch (it.getItemId()) {
                 case 1: showNewNoteDialog(); break;
@@ -1767,7 +1767,7 @@ public class MainActivity extends Activity {
             DocScanner.start(this, REQ_SCAN);
         } catch (Throwable e) {
             e.printStackTrace();
-            Ui.toast(this, "Scansione non disponibile");
+            Ui.toast(this, "Fotocamera non disponibile");
         }
     }
 
@@ -1775,18 +1775,20 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     protected void onActivityResult(int requestCode, int resultCode, Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == REQ_SCAN) {
+            // la fotocamera può restituire data == null
+            if (resultCode != RESULT_OK) return;
+            Uri pdf = null;
+            try { pdf = DocScanner.pdfFromResult(this, data); } catch (Throwable e) { e.printStackTrace(); }
+            if (pdf == null) Ui.toast(this, "Foto non riuscita");
+            else importPdf(pdf, "Foto " + titleDate.format(new Date()));
+            return;
+        }
         if (resultCode != RESULT_OK || data == null) return;
         switch (requestCode) {
             case REQ_PDF:
                 if (data.getData() != null) importPdf(data.getData(), null);
                 break;
-            case REQ_SCAN: {
-                Uri pdf = null;
-                try { pdf = DocScanner.pdfFromResult(data); } catch (Throwable e) { e.printStackTrace(); }
-                if (pdf == null) Ui.toast(this, "Scansione non riuscita");
-                else importPdf(pdf, "Scansione " + titleDate.format(new Date()));
-                break;
-            }
             case REQ_BACKUP_EXPORT:
                 if (data.getData() != null) exportBackup(data.getData());
                 break;
@@ -1816,7 +1818,7 @@ public class MainActivity extends Activity {
             final Note fn = n;
             main.post(() -> {
                 if (isDestroyed()) return;
-                if (fn == null) { Ui.toast(this, title != null ? "Impossibile importare la scansione" : "Impossibile importare il PDF"); return; }
+                if (fn == null) { Ui.toast(this, title != null ? "Impossibile importare la foto" : "Impossibile importare il PDF"); return; }
                 reload();
                 openNote(fn.id);
             });

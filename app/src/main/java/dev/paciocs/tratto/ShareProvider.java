@@ -14,9 +14,11 @@ import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.Locale;
 
-/** Provider minimale in sola lettura per condividere file dalla cartella cache/share. */
+/** Provider minimale per condividere file dalla cartella cache/share (in scrittura solo le foto della fotocamera). */
 public class ShareProvider extends ContentProvider {
-    public static final String AUTHORITY = "dev.paciocs.tratto.share";
+    public static final String AUTHORITY = "dev.paciocs.tratto.foss.share";
+    /** File scrivibili dall'app fotocamera (vedi DocScanner). */
+    static final String CAMERA_PREFIX = "cam_";
 
     public static File shareDir(Context ctx) {
         File d = new File(ctx.getCacheDir(), "share");
@@ -49,8 +51,12 @@ public class ShareProvider extends ContentProvider {
 
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
-        if (mode != null && !mode.equals("r")) throw new SecurityException("Solo lettura");
         File f = fileFor(uri);
+        if (mode != null && !mode.equals("r")) {
+            // solo la foto in attesa dalla fotocamera può essere scritta
+            if (!f.getName().startsWith(CAMERA_PREFIX)) throw new SecurityException("Solo lettura");
+            return ParcelFileDescriptor.open(f, ParcelFileDescriptor.parseMode(mode));
+        }
         if (!f.exists()) throw new FileNotFoundException(f.getName());
         return ParcelFileDescriptor.open(f, ParcelFileDescriptor.MODE_READ_ONLY);
     }
@@ -62,6 +68,7 @@ public class ShareProvider extends ContentProvider {
         String n = name.toLowerCase(Locale.ROOT);
         if (n.endsWith(".pdf")) return "application/pdf";
         if (n.endsWith(".png")) return "image/png";
+        if (n.endsWith(".jpg")) return "image/jpeg";
         if (n.endsWith(".m4a")) return "audio/mp4";
         return "application/octet-stream";
     }

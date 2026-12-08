@@ -1,78 +1,142 @@
 package dev.paciocs.tratto;
 
 import android.app.Activity;
+import android.content.ClipData;
+import android.content.Context;
 import android.content.Intent;
-import android.content.IntentSender;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.Matrix;
+import android.graphics.Paint;
+import android.graphics.pdf.PdfDocument;
+import android.media.ExifInterface;
 import android.net.Uri;
+import android.provider.MediaStore;
 import android.widget.Toast;
 
-import com.google.mlkit.vision.documentscanner.GmsDocumentScannerOptions;
-import com.google.mlkit.vision.documentscanner.GmsDocumentScanning;
-import com.google.mlkit.vision.documentscanner.GmsDocumentScanningResult;
-
+import java.io.File;
+import java.io.FileOutputStream;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 
-/** Scanner di documenti di Google Play services (ML Kit). Il risultato arriva in onActivityResult. */
+/**
+ * Versione libera (F-Droid): al posto dello scanner di Google Play services scatta una foto
+ * con l'app fotocamera del dispositivo. Il risultato arriva in onActivityResult
+ * (con questa intent "data" può essere null).
+ */
 public final class DocScanner {
     private DocScanner() {}
 
-    private static final String UNAVAILABLE = "Scanner non disponibile su questo dispositivo";
+    private static final String PREFS = "docscanner", KEY_FILE = "file";
+    private static final int MAX_SIDE = 2400;
 
-    /** Avvia lo scanner; il risultato arriva in a.onActivityResult(requestCode, RESULT_OK, data). */
+    /** true se sul dispositivo c'è un'app fotocamera. */
+    public static boolean available(Context ctx) {
+        return new Intent(MediaStore.ACTION_IMAGE_CAPTURE).resolveActivity(ctx.getPackageManager()) != null;
+    }
+
+    /** Apre la fotocamera; il risultato arriva in a.onActivityResult(requestCode, RESULT_OK, data). */
     public static void start(Activity a, int requestCode) {
-        GmsDocumentScannerOptions options;
         try {
-            options = new GmsDocumentScannerOptions.Builder()
-                    .setGalleryImportAllowed(true)
-                    .setPageLimit(50)
-                    .setResultFormats(GmsDocumentScannerOptions.RESULT_FORMAT_PDF,
-                            GmsDocumentScannerOptions.RESULT_FORMAT_JPEG)
-                    .setScannerMode(GmsDocumentScannerOptions.SCANNER_MODE_FULL)
-                    .build();
-            GmsDocumentScanning.getClient(options).getStartScanIntent(a)
-                    .addOnSuccessListener(a, sender -> {
-                        try {
-                            a.startIntentSenderForResult(sender, requestCode, null, 0, 0, 0);
-                        } catch (IntentSender.SendIntentException | RuntimeException e) {
-                            fail(a);
-                        }
-                    })
-                    .addOnFailureListener(a, e -> fail(a));
+            File f = new File(ShareProvider.shareDir(a), ShareProvider.CAMERA_PREFIX + UUID.randomUUID() + ".jpg");
+            a.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString(KEY_FILE, f.getAbsolutePath()).apply();
+            Uri out = ShareProvider.uriFor(a, f);
+            Intent i = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            i.putExtra(MediaStore.EXTRA_OUTPUT, out);
+            i.setClipData(ClipData.newRawUri("", out));
+            i.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            a.startActivityForResult(i, requestCode);
         } catch (Throwable t) {
-            fail(a);
+            Toast.makeText(a, "Fotocamera non disponibile su questo dispositivo", Toast.LENGTH_LONG).show();
         }
     }
 
-    private static void fail(Activity a) {
-        if (a.isFinishing() || a.isDestroyed()) return;
-        Toast.makeText(a, UNAVAILABLE, Toast.LENGTH_LONG).show();
-    }
-
-    /** URI del PDF prodotto dallo scanner, oppure null. */
-    public static Uri pdfFromResult(Intent data) {
-        GmsDocumentScanningResult r = result(data);
-        if (r == null || r.getPdf() == null) return null;
-        return r.getPdf().getUri();
-    }
-
-    /** URI delle immagini JPEG delle pagine (in ordine), eventualmente vuota. */
-    public static List<Uri> pagesFromResult(Intent data) {
-        ArrayList<Uri> out = new ArrayList<>();
-        GmsDocumentScanningResult r = result(data);
-        if (r == null || r.getPages() == null) return out;
-        for (GmsDocumentScanningResult.Page p : r.getPages()) {
-            if (p != null && p.getImageUri() != null) out.add(p.getImageUri());
-        }
-        return out;
-    }
-
-    private static GmsDocumentScanningResult result(Intent data) {
-        if (data == null) return null;
+    /** Foto appena scattata, raddrizzata e ridimensionata; null se non c'è. */
+    private static File takePhoto(Context ctx) {
+        String path = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString(KEY_FILE, null);
+        ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().remove(KEY_FILE).apply();
+        if (path == null) return null;
+        File f = new File(path);
+        if (!f.exists() || f.length() == 0) return null;
         try {
-            return GmsDocumentScanningResult.fromActivityResultIntent(data);
-        } catch (RuntimeException e) {
-            return null;
+            normalize(f);
+        } catch (Throwable t) {
+            t.printStackTrace();
         }
+        return f;
+    }
+
+    /** Applica la rotazione EXIF e limita il lato lungo a MAX_SIDE pixel. */
+    private static void normalize(File f) throws Exception {
+        BitmapFactory.Options o = new BitmapFactory.Options();
+        o.inJustDecodeBounds = true;
+        BitmapFactory.decodeFile(f.getAbsolutePath(), o);
+        int sample = 1;
+        while (Math.max(o.outWidth, o.outHeight) / (sample * 2) >= MAX_SIDE) sample *= 2;
+        o = new BitmapFactory.Options();
+        o.inSampleSize = sample;
+        Bitmap b = BitmapFactory.decodeFile(f.getAbsolutePath(), o);
+        if (b == null) return;
+        int rot;
+        switch (new ExifInterface(f.getAbsolutePath()).getAttributeInt(
+                ExifInterface.TAG_ORIENTATION, ExifInterface.ORIENTATION_NORMAL)) {
+            case ExifInterface.ORIENTATION_ROTATE_90: rot = 90; break;
+            case ExifInterface.ORIENTATION_ROTATE_180: rot = 180; break;
+            case ExifInterface.ORIENTATION_ROTATE_270: rot = 270; break;
+            default: rot = 0;
+        }
+        float scale = Math.min(1f, MAX_SIDE / (float) Math.max(b.getWidth(), b.getHeight()));
+        if (rot != 0 || scale < 1f) {
+            Matrix m = new Matrix();
+            m.postScale(scale, scale);
+            m.postRotate(rot);
+            Bitmap r = Bitmap.createBitmap(b, 0, 0, b.getWidth(), b.getHeight(), m, true);
+            if (r != b) b.recycle();
+            b = r;
+        }
+        try (FileOutputStream out = new FileOutputStream(f)) {
+            b.compress(Bitmap.CompressFormat.JPEG, 90, out);
+        }
+        b.recycle();
+    }
+
+    /** PDF di una pagina con la foto scattata, oppure null. */
+    public static Uri pdfFromResult(Context ctx, Intent data) {
+        File img = takePhoto(ctx);
+        if (img == null) return null;
+        Bitmap b = BitmapFactory.decodeFile(img.getAbsolutePath());
+        img.delete();
+        if (b == null) return null;
+        File pdf = new File(ShareProvider.shareDir(ctx), "foto_" + UUID.randomUUID() + ".pdf");
+        PdfDocument doc = new PdfDocument();
+        try {
+            // pagina larga come un A4 (595 pt), alta in proporzione alla foto
+            int w = 595, h = Math.max(1, Math.round(595f * b.getHeight() / b.getWidth()));
+            PdfDocument.Page page = doc.startPage(new PdfDocument.PageInfo.Builder(w, h, 1).create());
+            Canvas c = page.getCanvas();
+            Paint p = new Paint(Paint.FILTER_BITMAP_FLAG);
+            c.drawBitmap(b, null, new android.graphics.Rect(0, 0, w, h), p);
+            doc.finishPage(page);
+            try (FileOutputStream out = new FileOutputStream(pdf)) {
+                doc.writeTo(out);
+            }
+            return Uri.fromFile(pdf);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return null;
+        } finally {
+            doc.close();
+            b.recycle();
+        }
+    }
+
+    /** La foto scattata come unica pagina, oppure lista vuota. */
+    public static List<Uri> pagesFromResult(Context ctx, Intent data) {
+        ArrayList<Uri> out = new ArrayList<>();
+        File img = takePhoto(ctx);
+        if (img != null) out.add(Uri.fromFile(img));
+        return out;
     }
 }

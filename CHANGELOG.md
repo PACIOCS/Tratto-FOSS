@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6
+
+Prima versione libera, per F-Droid. Parte dalla 0.5 della versione completa.
+
+#### Novità
+- **Nessuna libreria proprietaria** e nessun accesso a internet: l'APK passa da 21 MB a 2,5 MB.
+- **Foto dei documenti:** al posto dello scanner di Google c'è la fotocamera del dispositivo. La foto viene raddrizzata e ridimensionata, poi inserita come pagina nella nota o come nuova nota dalla libreria.
+- **Ricerca** nel testo scritto da tastiera, che continua a funzionare senza il riconoscimento della scrittura.
+- Identificativo proprio (`dev.paciocs.tratto.foss`): si installa accanto alla versione completa.
+
+#### Tolto
+- Conversione della scrittura a mano in testo e ricerca nella scrittura a mano.
+- Sezione "Riconoscimento della scrittura" nelle impostazioni.
+
 ## 0.5
 
 #### Novità

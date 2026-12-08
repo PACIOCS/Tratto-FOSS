@@ -203,7 +203,7 @@ public class EditorActivity extends Activity implements CanvasView.Host {
                 catch (Exception ex) { runOnUiThread(() -> Ui.toast(this, "Errore di salvataggio: " + ex.getMessage())); }
             });
             dirty = false;
-            if (Settings.indexing(this) && Ink.available(this)) Ink.indexNote(this, note);
+            Ink.indexNote(this, note);
         } catch (Exception e) {
             Ui.toast(this, "Errore di salvataggio: " + e.getMessage());
         }
@@ -271,7 +271,7 @@ public class EditorActivity extends Activity implements CanvasView.Host {
         selectionBar.setElevation(dp(6));
         selectionBar.setPadding(dp(4), dp(2), dp(4), dp(2));
         selectionBar.setVisibility(View.GONE);
-        addSelAction("In testo", this::convertSelectionToText);
+        if (Ink.available(this)) addSelAction("In testo", this::convertSelectionToText);
         addSelAction("Taglia", () -> canvas.cutSelection());
         addSelAction("Copia", () -> { canvas.copySelection(); Ui.toast(this, "Copiato"); });
         addSelAction("Duplica", () -> canvas.duplicateSelection());
@@ -1756,7 +1756,7 @@ public class EditorActivity extends Activity implements CanvasView.Host {
     private void showInsertMenu(View anchor) {
         PopupMenu m = new PopupMenu(this, anchor);
         m.getMenu().add(0, 1, 0, "Immagine dalla galleria");
-        if (Ink.available(this)) m.getMenu().add(0, 2, 1, "Scansiona documento");
+        if (DocScanner.available(this)) m.getMenu().add(0, 2, 1, "Foto dalla fotocamera");
         m.setOnMenuItemClickListener(it -> {
             if (it.getItemId() == 1) pickImage(); else DocScanner.start(this, REQ_SCAN);
             return true;
@@ -1807,7 +1807,7 @@ public class EditorActivity extends Activity implements CanvasView.Host {
     @Override protected void onActivityResult(int req, int res, Intent data) {
         super.onActivityResult(req, res, data);
         if (req == REQ_SCAN) {
-            if (res == RESULT_OK && data != null) insertScannedPages(DocScanner.pagesFromResult(data));
+            if (res == RESULT_OK) insertScannedPages(DocScanner.pagesFromResult(this, data));
             return;
         }
         if (res != RESULT_OK || data == null || data.getData() == null) return;
@@ -2445,7 +2445,7 @@ public class EditorActivity extends Activity implements CanvasView.Host {
         addStartItem(bar, "sheet_dots", "Punti", () -> quickPaper(Templates.DOTS), Templates.DOTS);
         addStartSep(bar);
         addStartItem(bar, "import", "Importa", this::pickImage, -1);
-        addStartItem(bar, "scan", "Scansiona", () -> DocScanner.start(this, REQ_SCAN), -1);
+        if (DocScanner.available(this)) addStartItem(bar, "scan", "Foto", () -> DocScanner.start(this, REQ_SCAN), -1);
         addStartItem(bar, "templates", "Modelli", this::showPaperDialog, -1);
         HorizontalScrollView hs = new HorizontalScrollView(this);
         hs.setHorizontalScrollBarEnabled(false);

@@ -1,0 +1,1 @@
+• Corretta la chiusura dell'app all'apertura delle impostazioni

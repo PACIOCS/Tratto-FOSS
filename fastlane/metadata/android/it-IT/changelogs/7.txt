@@ -1,0 +1,6 @@
+- Strumento Testo: tocca una zona del modello (Cornell: titolo, parole chiave, appunti, riassunto e altri) e la casella prende la sua larghezza e segue le sue righe; con "Testo libero" va dove tocchi
+- Pagina nuova uguale appena tocchi l'ultima
+- "Seleziona tutte" nella libreria
+- Lavagna infinita: solo motivi ripetibili, niente contatore pagine
+- Menu "altro" rifatto, crediti nelle impostazioni
+- Corrette le pagine nere scorrendo e le miniature in modalità scura

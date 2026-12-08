@@ -1,0 +1,6 @@
+- Text tool: tap a zone of the template (Cornell title, keywords, notes, summary and more) and the text box fits it and follows its lines; "Free text" places it exactly where you tap
+- A new identical page appears as soon as you touch the last one
+- "Select all" in the library
+- Infinite whiteboard: only endless patterns, no page counter
+- Redesigned "more" menu, credits in settings
+- Fixed pages turning black after scrolling back up; dark-mode thumbnails

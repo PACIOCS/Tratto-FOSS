@@ -10,8 +10,8 @@ android {
         applicationId = 'dev.paciocs.tratto.foss'
         minSdk = 29
         targetSdk = 36
-        versionCode = 11
-        versionName = '0.9.2'
+        versionCode = 12
+        versionName = '0.9.3'
     }
 
     buildTypes {
@@ -32,3 +32,12 @@ android {
 // Nessuna dipendenza esterna: questa versione contiene solo codice libero.
 dependencies {
 }
+
+// il CHANGELOG.md del progetto finisce negli asset: l'app lo mostra dopo ogni aggiornamento («Note della patch»)
+def changelogAssets = layout.buildDirectory.dir('generated/changelog-assets')
+tasks.register('copyChangelog', Copy) {
+    from rootProject.file('CHANGELOG.md')
+    into changelogAssets
+}
+android.sourceSets.main.assets.srcDirs += changelogAssets.get().asFile
+tasks.named('preBuild') { dependsOn 'copyChangelog' }

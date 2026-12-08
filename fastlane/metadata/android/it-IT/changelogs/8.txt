@@ -1,0 +1,4 @@
+- Editor più pulito: in alto solo la barra degli strumenti e il menu a tre pallini
+- Opzioni dello strumento sotto la barra: ritocca lo strumento attivo per aprirle o chiuderle
+- Pallini per la grandezza della gomma, menu rifatti
+- Il pallino del colore segue le pagine scure; sito dell'autore nei crediti

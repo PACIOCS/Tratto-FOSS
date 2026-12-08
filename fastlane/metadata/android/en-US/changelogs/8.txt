@@ -1,0 +1,4 @@
+- Cleaner editor: only the tool bar and a three-dot menu on top
+- Tool options in a strip under the bar: tap the active tool to show or hide them
+- Eraser size dots, redesigned menus
+- Pen colour dot follows dark pages; author website in credits

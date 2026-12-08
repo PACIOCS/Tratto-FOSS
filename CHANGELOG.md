@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.8
+
+Dalla 0.7 della versione completa arrivano solo le novità dell'editor: assistente AI e Google Drive restano fuori, perché usano servizi Google non liberi.
+
+#### Novità
+- **Editor più pulito:** in alto solo la barra degli strumenti e il menu a tre pallini, che raccoglie registrazione, pagine, carta, zoom e condivisione.
+- **Opzioni dello strumento sotto la barra:** ritocca lo strumento attivo per aprirle o chiuderle. La gomma ha i pallini per la grandezza.
+- Menu a tendina rifatti in tutto l'editor.
+- Crediti: aggiunto il sito dell'autore.
+
+#### Correzioni
+- Il pallino del colore su penna ed evidenziatore segue la modalità scura delle pagine.
+
 ## 0.7
 
 Stesse novità della 0.6 della versione completa.

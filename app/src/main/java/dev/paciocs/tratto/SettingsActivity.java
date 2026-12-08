@@ -227,6 +227,7 @@ public class SettingsActivity extends Activity {
         author.setClickable(false);
         author.setForeground(null);
         addRow(author);
+        link("Sito dell'autore", "paciocs.dev", "https://paciocs.dev");
         link("Codice sorgente", "github.com/PACIOCS/Tratto-FOSS", "https://github.com/PACIOCS/Tratto-FOSS");
         link("Segnala un problema o chiedi una funzione", "Apri una segnalazione su GitHub", "https://github.com/PACIOCS/Tratto-FOSS/issues");
         Row license = new Row("Licenza", "Puoi usarla, modificarla e condividerla liberamente");

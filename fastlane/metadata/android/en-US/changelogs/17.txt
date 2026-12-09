@@ -1,6 +1,7 @@
 • Notes reopen where you left them, with the same zoom
-• Whiteboard: if nothing is written where it opens, it jumps to your notes; new "Show all notes" in the ⋮ menu
-• Lasso: free-form or rectangle, two buttons right next to the tool
-• Format a single word: bold, italic, color and size apply to the selection only
-• Long hand-drawn lines are straightened when you hold the pen; no more accidental V shapes
+• Whiteboard jumps to your notes; new "Show all notes" in the ⋮ menu
+• Lasso: free-form or rectangle
+• Format a single word: bold, italic, color and size on the selection only
+• Long hand-drawn lines straighten when you hold the pen; no more accidental V shapes
 • The text box no longer scrolls while you type
+• Tidier interface, more readable dark mode

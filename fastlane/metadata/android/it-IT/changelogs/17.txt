@@ -1,6 +1,7 @@
 • Le note si riaprono dove le avevi lasciate, con lo stesso zoom
-• Lavagna: se dove si apre non c'è niente di scritto, va da sola sugli appunti; nuovo «Mostra tutti gli appunti» nel menu ⋮
-• Lazo libero o a rettangolo, con due pulsanti accanto allo strumento
+• La lavagna va da sola sugli appunti; nuovo «Mostra tutti gli appunti» nel menu ⋮
+• Lazo libero o a rettangolo
 • Formattare una sola parola: grassetto, corsivo, colore e grandezza solo sulla selezione
-• Le linee lunghe fatte a mano si raddrizzano tenendo ferma la penna; niente più V per sbaglio
+• Le linee lunghe si raddrizzano tenendo ferma la penna; niente più V per sbaglio
 • La casella di testo non scorre più mentre scrivi
+• Grafica più ordinata, tema scuro più leggibile

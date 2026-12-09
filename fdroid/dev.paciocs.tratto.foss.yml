@@ -28,7 +28,7 @@ Builds:
 
   - versionName: '1.1'
     versionCode: 17
-    commit: 6257094b5d3c02030bec7069f9b916491f72e1e4
+    commit: 2915027f8aa43defc1ccd4d53f65bdc22b051467
     subdir: app
     gradle:
       - yes

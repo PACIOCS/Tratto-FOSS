@@ -1,0 +1,3 @@
+• Notes reopen where you left them, with the same zoom
+• Whiteboard: if nothing is written where it opens, it jumps to your notes; new "Show all notes" in the ⋮ menu
+• Long hand-drawn lines are now straightened when you hold the pen

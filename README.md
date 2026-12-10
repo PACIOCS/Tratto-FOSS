@@ -1,5 +1,9 @@
 # Tratto (versione libera)
 
+<!-- avviso-build-esterna -->
+> **Build non ufficiale.** Questa repository pubblica contiene una versione di Tratto compilata e distribuita esternamente: non è la versione originale. La versione ufficiale è mantenuta in un repository separato.
+<!-- /avviso-build-esterna -->
+
 App Android per prendere appunti a mano su tablet con la penna: quaderni, lavagna infinita, testo, forme, audio e PDF.
 
 Questa è la **versione libera** di [Tratto](https://github.com/PACIOCS/Tratto), pensata per F-Droid: contiene solo codice libero, nessuna libreria proprietaria e non usa internet. Rispetto alla versione completa:
